@@ -21,7 +21,7 @@ public class ValidationExceptionHandler(IProblemDetailsService problemDetails) :
             HttpContext = httpContext,
             ProblemDetails = new ValidationProblemDetails(new ValidationResult(validation.Errors).ToDictionary())
             {
-                Title = "Dati non validi",
+                Title = "Invalid data",
                 Status = StatusCodes.Status400BadRequest
             }
         });

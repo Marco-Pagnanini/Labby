@@ -5,6 +5,7 @@
     <Project Path="Services/Menu/Menu.Controller/Menu.Controller.csproj" />
     <Project Path="Services/Menu/Menu.Infrastructure/Menu.Infrastructure.csproj" />
     <Project Path="Services/Menu/Menu.Model/Menu.Model.csproj" />
+    <Project Path="Services/Menu/Menu.Tests/Menu.Tests.csproj" />
   </Folder>
   <Project Path="VoiceOrder.AppHost/VoiceOrder.AppHost.csproj" />
   <Project Path="VoiceOrder.ServiceDefaults/VoiceOrder.ServiceDefaults.csproj" />

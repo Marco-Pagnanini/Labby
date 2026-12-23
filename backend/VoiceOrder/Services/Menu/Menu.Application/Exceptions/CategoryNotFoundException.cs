@@ -1,3 +1,3 @@
 namespace Menu.Application.Exceptions;
 
-public class CategoryNotFoundException(Guid categoryId) : Exception($"La categoria {categoryId} non esiste.");
+public class CategoryNotFoundException(Guid categoryId) : Exception($"Category {categoryId} does not exist.");

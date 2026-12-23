@@ -7,8 +7,10 @@ public class CategoryValidator : AbstractValidator<Category>
     public CategoryValidator()
     {
         RuleFor(c => c.Name)
-            .NotEmpty().WithMessage("Il nome è obbligatorio")
-            .MaximumLength(100).WithMessage("Il nome può avere al massimo 100 caratteri");
+            .Cascade(CascadeMode.Stop)
+            .NotNull().WithMessage("The name cannot be null")
+            .NotEmpty().WithMessage("The name is required")
+            .MaximumLength(100).WithMessage("The name cannot be longer than 100 characters");
         
     }
     
