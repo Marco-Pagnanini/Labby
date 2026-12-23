@@ -1,3 +1,4 @@
+using FluentValidation;
 using Menu.Application.Abstractions.Repository;
 using Menu.Application.Abstractions.Service;
 using Menu.Application.Exceptions;
@@ -5,7 +6,11 @@ using Menu.Model;
 
 namespace Menu.Application.Services;
 
-public class DishService(IDishRepository repository, ICategoryRepository categories) : IDishService
+public class DishService(
+    IDishRepository repository,
+    ICategoryRepository categories,
+    IValidator<Dish> validator
+    ) : IDishService
 {
     public Task<List<Dish>> GetAllAsync(CancellationToken cancellationToken = default) =>
         repository.GetAllAsync(cancellationToken);
@@ -18,6 +23,7 @@ public class DishService(IDishRepository repository, ICategoryRepository categor
 
     public async Task<Dish> AddAsync(Dish dish, CancellationToken cancellationToken = default)
     {
+        await validator.ValidateAndThrowAsync(dish, cancellationToken);
         await EnsureCategoryExistsAsync(dish.CategoryId, cancellationToken);
 
         dish.Id = Guid.NewGuid();
@@ -27,6 +33,7 @@ public class DishService(IDishRepository repository, ICategoryRepository categor
 
     public async Task<bool> UpdateAsync(Dish dish, CancellationToken cancellationToken = default)
     {
+        await validator.ValidateAndThrowAsync(dish, cancellationToken);
         if (!await repository.ExistsAsync(dish.Id, cancellationToken))
             return false;
 

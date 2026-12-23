@@ -1,3 +1,4 @@
+using FluentValidation;
 using Menu.Application.Abstractions.Repository;
 using Menu.Application.Abstractions.Service;
 using Menu.Application.Exceptions;
@@ -5,7 +6,11 @@ using Menu.Model;
 
 namespace Menu.Application.Services;
 
-public class ExtraService(IExtraRepository repository, ICategoryRepository categories) : IExtraService
+public class ExtraService(
+    IExtraRepository repository,
+    ICategoryRepository categories,
+    IValidator<Extra> validator
+    ) : IExtraService
 {
     public Task<List<Extra>> GetAllAsync(CancellationToken cancellationToken = default) =>
         repository.GetAllAsync(cancellationToken);
@@ -18,6 +23,7 @@ public class ExtraService(IExtraRepository repository, ICategoryRepository categ
 
     public async Task<Extra> AddAsync(Extra extra, CancellationToken cancellationToken = default)
     {
+        await validator.ValidateAndThrowAsync(extra, cancellationToken);
         await EnsureCategoryExistsAsync(extra.CategoryId, cancellationToken);
 
         extra.Id = Guid.NewGuid();
@@ -27,6 +33,7 @@ public class ExtraService(IExtraRepository repository, ICategoryRepository categ
 
     public async Task<bool> UpdateAsync(Extra extra, CancellationToken cancellationToken = default)
     {
+        await validator.ValidateAndThrowAsync(extra, cancellationToken);
         if (!await repository.ExistsAsync(extra.Id, cancellationToken))
             return false;
 

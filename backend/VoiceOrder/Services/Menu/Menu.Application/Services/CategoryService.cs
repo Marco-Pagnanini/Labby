@@ -1,3 +1,4 @@
+using FluentValidation;
 using Menu.Application.Abstractions.Repository;
 using Menu.Application.Abstractions.Service;
 using Menu.Application.Exceptions;
@@ -5,7 +6,10 @@ using Menu.Model;
 
 namespace Menu.Application.Services;
 
-public class CategoryService(ICategoryRepository repository) : ICategoryService
+public class CategoryService(
+    ICategoryRepository repository, 
+    IValidator<Category> validator
+    ) : ICategoryService
 {
     public Task<List<Category>> GetAllAsync(CancellationToken cancellationToken = default) =>
         repository.GetAllAsync(cancellationToken);
@@ -15,6 +19,7 @@ public class CategoryService(ICategoryRepository repository) : ICategoryService
 
     public async Task<Category> AddAsync(Category category, CancellationToken cancellationToken = default)
     {
+        await validator.ValidateAndThrowAsync(category, cancellationToken);
         category.Id = Guid.NewGuid();
         await repository.AddAsync(category, cancellationToken);
         return category;
@@ -22,6 +27,7 @@ public class CategoryService(ICategoryRepository repository) : ICategoryService
 
     public async Task<bool> UpdateAsync(Category category, CancellationToken cancellationToken = default)
     {
+        await validator.ValidateAndThrowAsync(category, cancellationToken);
         if (!await repository.ExistsAsync(category.Id, cancellationToken))
             return false;
 
