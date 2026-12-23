@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/Menu/">
+    <Project Path="Services/Menu/Menu.Application/Menu.Application.csproj" />
+    <Project Path="Services/Menu/Menu.Controller/Menu.Controller.csproj" />
+    <Project Path="Services/Menu/Menu.Infrastructure/Menu.Infrastructure.csproj" />
+    <Project Path="Services/Menu/Menu.Model/Menu.Model.csproj" />
+  </Folder>
+  <Project Path="VoiceOrder.AppHost/VoiceOrder.AppHost.csproj" />
+  <Project Path="VoiceOrder.ServiceDefaults/VoiceOrder.ServiceDefaults.csproj" />
+</Solution>

@@ -1,0 +1,46 @@
+using Menu.Application.Abstractions.Repository;
+using Menu.Application.Abstractions.Service;
+using Menu.Application.Exceptions;
+using Menu.Model;
+
+namespace Menu.Application.Services;
+
+public class ExtraService(IExtraRepository repository, ICategoryRepository categories) : IExtraService
+{
+    public Task<List<Extra>> GetAllAsync(CancellationToken cancellationToken = default) =>
+        repository.GetAllAsync(cancellationToken);
+
+    public Task<List<Extra>> GetByIdsAsync(IReadOnlyCollection<Guid> ids, CancellationToken cancellationToken = default) =>
+        repository.GetByIdsAsync(ids, cancellationToken);
+
+    public Task<Extra?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default) =>
+        repository.GetByIdAsync(id, cancellationToken);
+
+    public async Task<Extra> AddAsync(Extra extra, CancellationToken cancellationToken = default)
+    {
+        await EnsureCategoryExistsAsync(extra.CategoryId, cancellationToken);
+
+        extra.Id = Guid.NewGuid();
+        await repository.AddAsync(extra, cancellationToken);
+        return extra;
+    }
+
+    public async Task<bool> UpdateAsync(Extra extra, CancellationToken cancellationToken = default)
+    {
+        if (!await repository.ExistsAsync(extra.Id, cancellationToken))
+            return false;
+
+        await EnsureCategoryExistsAsync(extra.CategoryId, cancellationToken);
+        await repository.UpdateAsync(extra, cancellationToken);
+        return true;
+    }
+
+    public Task<bool> DeleteAsync(Guid id, CancellationToken cancellationToken = default) =>
+        repository.DeleteAsync(id, cancellationToken);
+
+    private async Task EnsureCategoryExistsAsync(Guid categoryId, CancellationToken cancellationToken)
+    {
+        if (!await categories.ExistsAsync(categoryId, cancellationToken))
+            throw new CategoryNotFoundException(categoryId);
+    }
+}

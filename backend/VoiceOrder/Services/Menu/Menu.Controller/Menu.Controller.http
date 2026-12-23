@@ -1,0 +1,21 @@
+@host = https://localhost:7189
+@categoryId = 00000000-0000-0000-0000-000000000000
+
+GET {{host}}/api/v1/menu
+
+###
+
+POST {{host}}/api/v1/categories
+Content-Type: application/json
+
+{ "name": "Pizze" }
+
+###
+
+# Metti in @categoryId l'id restituito dalla richiesta precedente.
+POST {{host}}/api/v1/dishes
+Content-Type: application/json
+
+{ "categoryId": "{{categoryId}}", "name": "Margherita", "price": 6.50, "ingredients": ["pomodoro", "mozzarella"], "allergens": ["Gluten", "Milk"] }
+
+###
