@@ -2,3 +2,6 @@
 .idea/
 *.DotSettings.user
 backend/VoiceOrder-backup-*/
+.env
+.env.*
+!.env.example
