@@ -7,6 +7,9 @@ var postgres = builder.AddPostgres("postgres", password: postgresPassword)
     .WithDataVolume();
 var menuDb = postgres.AddDatabase("menudb");
 
+var keycloak = builder.AddKeycloak("keycloak", 8080)
+    .WithDataVolume();
+
 builder.AddDotnetProject("menu", "../Services/Menu/Menu.Controller/Menu.Controller.csproj")
     .WithReference(menuDb)
     .WaitFor(menuDb);
