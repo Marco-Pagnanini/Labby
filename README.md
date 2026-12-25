@@ -140,7 +140,7 @@ still has dishes or extras returns `409`.
 > [!IMPORTANT]
 > Every call needs a Keycloak token for `menu-api`: the `menu:read` role to read, and
 > also `menu:write` to change the menu. Without a token the answer is `401`, without
-> the right role it is `403`. In Swagger, paste the token with the **Authorize** button.
+> the right role it is `403`. In Swagger, press **Authorize** to log in.
 
 ## Inside a microservice
 

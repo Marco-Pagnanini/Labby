@@ -47,7 +47,7 @@ builder.Services.AddControllers()
     .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 // Serve a Swagger per mostrare i nomi degli enum invece dei numeri.
 builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
-builder.Services.AddOpenApi(options => options.AddDocumentTransformer<BearerTokenInSwagger>());
+builder.Services.AddOpenApi(options => options.AddDocumentTransformer<KeycloakLoginInSwagger>());
 
 var app = builder.Build();
 
@@ -59,6 +59,8 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI(options =>
     {
         options.SwaggerEndpoint("/openapi/v1.json", "Menu v1");
+        options.OAuthClientId("swagger");
+        options.OAuthUsePkce();
     });
 
     using var scope = app.Services.CreateScope();
