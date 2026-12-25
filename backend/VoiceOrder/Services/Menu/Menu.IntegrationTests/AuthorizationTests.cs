@@ -1,5 +1,4 @@
 using System.Net;
-using System.Net.Http.Json;
 
 namespace Menu.IntegrationTests;
 
@@ -38,14 +37,32 @@ public class AuthorizationTests
     }
 
     [Test]
-    public async Task Read_only_token_can_read_but_not_write()
+    public async Task Read_only_token_can_read_the_menu()
     {
         using var client = _api.CreateClientWithToken("menu-api", "menu:read");
 
-        var read = await client.GetAsync("/api/v1/menu");
-        var write = await client.PostAsJsonAsync("/api/v1/categories", new { name = "Pizze" });
+        var response = await client.GetAsync("/api/v1/menu");
 
-        Assert.That(read.StatusCode, Is.EqualTo(HttpStatusCode.OK));
-        Assert.That(write.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+    }
+
+    // The id does not have to exist: the permission is checked first.
+    [TestCase("POST", "/api/v1/categories")]
+    [TestCase("PUT", "/api/v1/categories/00000000-0000-0000-0000-000000000001")]
+    [TestCase("DELETE", "/api/v1/categories/00000000-0000-0000-0000-000000000001")]
+    [TestCase("POST", "/api/v1/dishes")]
+    [TestCase("PUT", "/api/v1/dishes/00000000-0000-0000-0000-000000000001")]
+    [TestCase("DELETE", "/api/v1/dishes/00000000-0000-0000-0000-000000000001")]
+    [TestCase("POST", "/api/v1/extras")]
+    [TestCase("PUT", "/api/v1/extras/00000000-0000-0000-0000-000000000001")]
+    [TestCase("DELETE", "/api/v1/extras/00000000-0000-0000-0000-000000000001")]
+    public async Task Read_only_token_cannot_change_the_menu(string method, string path)
+    {
+        using var client = _api.CreateClientWithToken("menu-api", "menu:read");
+        using var request = new HttpRequestMessage(HttpMethod.Parse(method), path);
+
+        var response = await client.SendAsync(request);
+
+        Assert.That(response.StatusCode, Is.EqualTo(HttpStatusCode.Forbidden));
     }
 }
