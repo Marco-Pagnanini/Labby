@@ -12,6 +12,8 @@ var keycloak = builder.AddKeycloak("keycloak", 8080)
 
 builder.AddDotnetProject("menu", "../Services/Menu/Menu.Controller/Menu.Controller.csproj")
     .WithReference(menuDb)
-    .WaitFor(menuDb);
+    .WaitFor(menuDb)
+    .WithReference(keycloak)
+    .WaitFor(keycloak);
 
 builder.Build().Run();

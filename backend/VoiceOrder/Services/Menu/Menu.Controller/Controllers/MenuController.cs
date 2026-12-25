@@ -1,10 +1,12 @@
 using Menu.Application.Abstractions.Service;
 using Menu.Application.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Menu.Controller.Controllers;
 
 [ApiController]
+[Authorize(Roles = "menu:read")]
 [Route("api/v1/menu")]
 public class MenuController(IMenuService service) : ControllerBase
 {

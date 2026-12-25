@@ -8,6 +8,8 @@ using Menu.Controller;
 using Menu.Infrastructure.Data;
 using Menu.Infrastructure.Repositories;
 using Menu.Model;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -28,6 +30,15 @@ builder.Services.AddScoped<IMenuService, MenuService>();
 builder.Services.AddScoped<IValidator<Category>, CategoryValidator>();
 builder.Services.AddScoped<IValidator<Dish>, DishValidator>();
 builder.Services.AddScoped<IValidator<Extra>, ExtraValidator>();
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddKeycloakJwtBearer("keycloak", realm: "labby", options =>
+    {
+        options.Audience = "menu-api";
+        options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
+    });
+builder.Services.AddAuthorization();
+builder.Services.AddTransient<IClaimsTransformation, KeycloakRoles>();
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
@@ -55,6 +66,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapDefaultEndpoints();
 app.MapControllers();

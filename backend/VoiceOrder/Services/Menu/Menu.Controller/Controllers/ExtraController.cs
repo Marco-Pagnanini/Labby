@@ -1,11 +1,13 @@
 using Menu.Application.Abstractions.Service;
 using Menu.Application.Exceptions;
 using Menu.Model;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Menu.Controller.Controllers;
 
 [ApiController]
+[Authorize(Roles = "menu:read")]
 [Route("api/v1/extras")]
 public class ExtraController(IExtraService service) : ControllerBase
 {
@@ -20,6 +22,7 @@ public class ExtraController(IExtraService service) : ControllerBase
     public async Task<ActionResult<Extra>> GetById(Guid id, CancellationToken cancellationToken) =>
         await service.GetByIdAsync(id, cancellationToken) is { } extra ? extra : NotFound();
 
+    [Authorize(Roles = "menu:write")]
     [HttpPost]
     public async Task<ActionResult<Extra>> Create(Extra extra, CancellationToken cancellationToken)
     {
@@ -34,6 +37,7 @@ public class ExtraController(IExtraService service) : ControllerBase
         }
     }
 
+    [Authorize(Roles = "menu:write")]
     [HttpPut("{id:guid}")]
     public async Task<IActionResult> Update(Guid id, Extra extra, CancellationToken cancellationToken)
     {
@@ -48,6 +52,7 @@ public class ExtraController(IExtraService service) : ControllerBase
         }
     }
 
+    [Authorize(Roles = "menu:write")]
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken) =>
         await service.DeleteAsync(id, cancellationToken) ? NoContent() : NotFound();

@@ -98,8 +98,8 @@ choice.
 dotnet run --project backend/VoiceOrder/VoiceOrder.AppHost --launch-profile https
 ```
 
-Aspire starts PostgreSQL and the Menu service together. Your data is kept between
-one start and the next.
+Aspire starts PostgreSQL, Keycloak and the Menu service together. Your data is kept
+between one start and the next.
 
 | Open | Address |
 |---|---|
@@ -138,8 +138,9 @@ Invalid data returns `400` with the errors for each field. Deleting a category t
 still has dishes or extras returns `409`.
 
 > [!IMPORTANT]
-> There is no login yet: anyone who can reach the API can change the menu. Use it
-> only on your computer for now.
+> Every call needs a Keycloak token for `menu-api`: the `menu:read` role to read, and
+> also `menu:write` to change the menu. Without a token the answer is `401`, without
+> the right role it is `403`. Swagger cannot send a token yet.
 
 ## Inside a microservice
 

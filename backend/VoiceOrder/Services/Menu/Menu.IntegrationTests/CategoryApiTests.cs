@@ -14,7 +14,7 @@ public class CategoryApiTests
     {
         _api = new MenuApi();
         await _api.StartDatabaseAsync();
-        _client = _api.CreateClient();
+        _client = _api.CreateClientWithToken("menu-api", "menu:read", "menu:write");
     }
 
     [OneTimeTearDown]

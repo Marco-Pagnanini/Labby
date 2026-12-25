@@ -97,8 +97,8 @@ da te.
 dotnet run --project backend/VoiceOrder/VoiceOrder.AppHost --launch-profile https
 ```
 
-Aspire avvia insieme PostgreSQL e il servizio Menu. I dati restano salvati tra un
-avvio e l'altro.
+Aspire avvia insieme PostgreSQL, Keycloak e il servizio Menu. I dati restano salvati
+tra un avvio e l'altro.
 
 | Cosa aprire | Indirizzo |
 |---|---|
@@ -137,8 +137,9 @@ I dati non validi danno `400` con gli errori di ogni campo. Eliminare una catego
 che contiene ancora piatti o extra dà `409`.
 
 > [!IMPORTANT]
-> Il login non c'è ancora: chiunque raggiunga l'API può modificare il menu. Per ora
-> usala solo sul tuo computer.
+> Ogni chiamata richiede un token di Keycloak per `menu-api`: il ruolo `menu:read` per
+> leggere e anche `menu:write` per modificare il menu. Senza token la risposta è `401`,
+> senza il ruolo giusto è `403`. Swagger non può ancora mandare un token.
 
 ## Dentro un microservizio
 
