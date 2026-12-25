@@ -139,7 +139,8 @@ che contiene ancora piatti o extra dà `409`.
 > [!IMPORTANT]
 > Ogni chiamata richiede un token di Keycloak per `menu-api`: il ruolo `menu:read` per
 > leggere e anche `menu:write` per modificare il menu. Senza token la risposta è `401`,
-> senza il ruolo giusto è `403`. Swagger non può ancora mandare un token.
+> senza il ruolo giusto è `403`. In Swagger incolla il token con
+> il pulsante **Authorize**.
 
 ## Dentro un microservizio
 
