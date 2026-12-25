@@ -169,7 +169,7 @@ backend/VoiceOrder/
 ```
 
 `VoiceOrder` is the technical name of the solution. The drawings of the
-architecture are the `.tldraw` files in the root of the repository: open them with
+architecture are in [`Architecture.tldraw`](Architecture.tldraw): open it with
 [tldraw](https://github.com/tldraw/tldraw-offline).
 
 ## Tests

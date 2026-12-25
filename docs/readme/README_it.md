@@ -167,8 +167,8 @@ backend/VoiceOrder/
         └── Menu.IntegrationTests/
 ```
 
-`VoiceOrder` è il nome tecnico della solution. I disegni dell'architettura sono i
-file `.tldraw` nella cartella principale della repository: si aprono con
+`VoiceOrder` è il nome tecnico della solution. I disegni dell'architettura sono
+in [`Architecture.tldraw`](../../Architecture.tldraw): si apre con
 [tldraw](https://github.com/tldraw/tldraw-offline).
 
 ## Test
