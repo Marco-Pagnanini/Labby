@@ -1,4 +1,5 @@
 using System.Net.Http.Headers;
+using Menu.Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -24,20 +25,34 @@ public class MenuApi : WebApplicationFactory<Program>
 
     public Task StartDatabaseAsync() => _postgres.StartAsync();
 
-    /// <summary>Creates a client whose token is for the given audience and has the given "menu-api" roles.</summary>
-    public HttpClient CreateClientWithToken(string audience, params string[] roles)
+    /// <summary>Creates a client whose token is for the given audience and has the given "menu-api" roles. It is an owner of Da Mario.</summary>
+    public HttpClient CreateClientWithToken(string audience, params string[] roles) =>
+        CreateClient(audience, new() { ["azp"] = "swagger", ["tenant_id"] = SampleMenu.DaMario.ToString() }, roles);
+
+    /// <summary>Creates a client for the owner of the given restaurant, who can read and write.</summary>
+    public HttpClient CreateOwner(Guid tenantId) =>
+        CreateClient("menu-api", new() { ["azp"] = "swagger", ["tenant_id"] = tenantId.ToString() }, "menu:read", "menu:write");
+
+    /// <summary>Creates a client for an owner whose token does not say the restaurant.</summary>
+    public HttpClient CreateOwnerWithoutRestaurant() =>
+        CreateClient("menu-api", new() { ["azp"] = "swagger" }, "menu:read", "menu:write");
+
+    /// <summary>Creates a client for the voice agent, that writes the restaurant in the header.</summary>
+    public HttpClient CreateVoiceAgent() =>
+        CreateClient("menu-api", new() { ["azp"] = "voice-agent" }, "menu:read");
+
+    private HttpClient CreateClient(string audience, Dictionary<string, object> claims, params string[] roles)
     {
+        claims["resource_access"] = new Dictionary<string, object>
+        {
+            ["menu-api"] = new Dictionary<string, object> { ["roles"] = roles }
+        };
+
         var token = new JsonWebTokenHandler().CreateToken(new SecurityTokenDescriptor
         {
             Issuer = Issuer,
             Audience = audience,
-            Claims = new Dictionary<string, object>
-            {
-                ["resource_access"] = new Dictionary<string, object>
-                {
-                    ["menu-api"] = new Dictionary<string, object> { ["roles"] = roles }
-                }
-            },
+            Claims = claims,
             SigningCredentials = new SigningCredentials(_signingKey, SecurityAlgorithms.HmacSha256)
         });
 

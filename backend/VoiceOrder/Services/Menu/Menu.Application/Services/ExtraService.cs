@@ -1,4 +1,5 @@
 using FluentValidation;
+using Menu.Application.Abstractions;
 using Menu.Application.Abstractions.Repository;
 using Menu.Application.Abstractions.Service;
 using Menu.Application.Exceptions;
@@ -9,7 +10,8 @@ namespace Menu.Application.Services;
 public class ExtraService(
     IExtraRepository repository,
     ICategoryRepository categories,
-    IValidator<Extra> validator
+    IValidator<Extra> validator,
+    ICurrentTenant currentTenant
     ) : IExtraService
 {
     public Task<List<Extra>> GetAllAsync(CancellationToken cancellationToken = default) =>
@@ -27,6 +29,7 @@ public class ExtraService(
         await EnsureCategoryExistsAsync(extra.CategoryId, cancellationToken);
 
         extra.Id = Guid.NewGuid();
+        extra.TenantId = currentTenant.Id;
         await repository.AddAsync(extra, cancellationToken);
         return extra;
     }
@@ -38,6 +41,7 @@ public class ExtraService(
             return false;
 
         await EnsureCategoryExistsAsync(extra.CategoryId, cancellationToken);
+        extra.TenantId = currentTenant.Id;
         await repository.UpdateAsync(extra, cancellationToken);
         return true;
     }

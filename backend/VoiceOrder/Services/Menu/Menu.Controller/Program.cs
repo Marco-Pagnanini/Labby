@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using FluentValidation;
+using Menu.Application.Abstractions;
 using Menu.Application.Abstractions.Repository;
 using Menu.Application.Abstractions.Service;
 using Menu.Application.Services;
@@ -10,6 +11,7 @@ using Menu.Infrastructure.Repositories;
 using Menu.Model;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -37,8 +39,15 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         options.Audience = "menu-api";
         options.RequireHttpsMetadata = !builder.Environment.IsDevelopment();
     });
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+    options.AddPolicy(nameof(TenantRequired), policy => policy.AddRequirements(new TenantRequired())));
 builder.Services.AddTransient<IClaimsTransformation, KeycloakRoles>();
+
+// The restaurant of the call: from the token, or from the header of the voice agent.
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<CurrentTenant>();
+builder.Services.AddScoped<ICurrentTenant>(services => services.GetRequiredService<CurrentTenant>());
+builder.Services.AddScoped<IAuthorizationHandler, TenantRequiredHandler>();
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
@@ -69,7 +78,7 @@ if (app.Environment.IsDevelopment())
 
     // Set by the AppHost, so the tests still start with an empty menu.
     if (app.Configuration.GetValue<bool>("SampleMenu"))
-        await SampleMenu.AddIfEmptyAsync(db);
+        await SampleMenu.AddIfEmptyAsync(scope.ServiceProvider.GetRequiredService<DbContextOptions<MenuDbContext>>());
 }
 
 app.UseHttpsRedirection();
@@ -78,6 +87,6 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapDefaultEndpoints();
-app.MapControllers();
+app.MapControllers().RequireAuthorization(nameof(TenantRequired));
 
 app.Run();
