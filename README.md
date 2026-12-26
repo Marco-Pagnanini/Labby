@@ -144,7 +144,7 @@ still has dishes or extras returns `409`.
 
 ## Inside a microservice
 
-Services with many rules, like Menu and Ordering, follow the same Clean Architecture,
+Services with many rules, like Menu and Order, follow the same Clean Architecture,
 with one project for each layer. Tenant will have almost no rules, so it will be one
 small project.
 

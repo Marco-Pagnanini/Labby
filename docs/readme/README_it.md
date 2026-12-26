@@ -144,7 +144,7 @@ che contiene ancora piatti o extra dà `409`.
 
 ## Dentro un microservizio
 
-I servizi con molte regole, come Menu e Ordini, seguono la stessa Clean Architecture,
+I servizi con molte regole, come Menu e Order, seguono la stessa Clean Architecture,
 con un progetto per ogni layer. Tenant non avrà quasi regole, quindi sarà un solo
 piccolo progetto.
 
