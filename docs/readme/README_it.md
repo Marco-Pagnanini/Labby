@@ -102,10 +102,10 @@ tra un avvio e l'altro.
 
 Il primo avvio crea anche il realm di Keycloak, da
 [`labby-realm.json`](../../backend/VoiceOrder/VoiceOrder.AppHost/Realms/labby-realm.json),
-il menu di esempio di una pizzeria e due ristoranti di esempio. Per entrare usa `owner`
-per il menu e `staff` per i ristoranti. Le password vengono generate sul tuo computer: le
-trovi nella dashboard di Aspire, in **Parameters** → `owner-password` e
-`staff-password`.
+due ristoranti di esempio, Da Mario e Da Luigi, ognuno con il suo menu. Per entrare usa
+`owner` per il menu di Da Mario e `staff` per i ristoranti. Le password vengono generate
+sul tuo computer: le trovi nella dashboard di Aspire, in **Parameters** →
+`owner-password` e `staff-password`.
 
 | Cosa aprire | Indirizzo |
 |---|---|
@@ -151,6 +151,19 @@ che contiene ancora piatti o extra dà `409`.
 > leggere e anche `menu:write` per modificare il menu. Senza token la risposta è `401`,
 > senza il ruolo giusto è `403`. In Swagger premi **Authorize**
 > per entrare con il tuo utente.
+
+### Un menu per ogni ristorante
+
+Ogni categoria, piatto ed extra ha un `TenantId`, l'id del suo ristorante. Lo scrive il
+server: un `tenantId` nel JSON viene ignorato.
+
+| Chi chiama | Come Menu trova il ristorante |
+|---|---|
+| il titolare di un ristorante | il `tenant_id` nel token di Keycloak |
+| l'agente vocale | l'header `X-Tenant-Id`, che vale solo per l'agente vocale |
+
+Senza un ristorante la risposta è `403`. I dati di un altro ristorante danno `404`, come
+se non esistessero.
 
 ## L'API di Tenant
 
@@ -221,6 +234,7 @@ dotnet test backend/VoiceOrder/Services/Tenant/Tenant.IntegrationTests
 - [x] Unit test e primo integration test
 - [ ] Servizio Order
 - [x] Servizio Tenant, con login
+- [x] Un menu per ogni ristorante
 - [ ] API gateway
 - [ ] SMS di conferma con RabbitMQ e Twilio
 - [ ] Agente vocale
