@@ -50,7 +50,7 @@ public class TenantApi : WebApplicationFactory<Program>
     {
         // Program.cs applies the migrations only in Development.
         builder.UseEnvironment("Development");
-        builder.UseSetting("ConnectionStrings:menudb", _postgres.GetConnectionString());
+        builder.UseSetting("ConnectionStrings:tenantdb", _postgres.GetConnectionString());
 
         // Replaces only what the API would download from Keycloak: the issuer and the signing key.
         builder.ConfigureTestServices(services =>

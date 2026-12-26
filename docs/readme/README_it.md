@@ -97,7 +97,7 @@ da te.
 dotnet run --project backend/VoiceOrder/VoiceOrder.AppHost --launch-profile https
 ```
 
-Aspire avvia insieme PostgreSQL, Keycloak, Menu e Tenant. I dati restano salvati
+Aspire avvia insieme Keycloak, Menu e Tenant, con un PostgreSQL per ogni servizio. I dati restano salvati
 tra un avvio e l'altro.
 
 Il primo avvio crea anche il realm di Keycloak, da
@@ -113,7 +113,8 @@ trovi nella dashboard di Aspire, in **Parameters** → `owner-password` e
 | Swagger di Menu, per provare l'API | https://localhost:7189/swagger |
 | Swagger di Tenant | https://localhost:7245/swagger |
 | Keycloak, per utenti e permessi | https://localhost:8080 |
-| PostgreSQL | `localhost:5433`, database `menudb`, utente `postgres` |
+| PostgreSQL di Menu | `localhost:5433`, database `menudb`, utente `postgres` |
+| PostgreSQL di Tenant | `localhost:5434`, database `tenantdb`, utente `postgres` |
 
 ## L'API di Menu
 
@@ -177,7 +178,7 @@ Ogni servizio segue la stessa Clean Architecture, con un progetto per ogni layer
 | **Infrastructure** | database, repository, servizi esterni | Application |
 | **Controller** | l'API e `Program.cs` | Application, Infrastructure |
 
-Un servizio non usa mai i progetti o le tabelle di un altro servizio.
+Un servizio non usa mai i progetti o il database di un altro servizio.
 
 ```text
 backend/VoiceOrder/

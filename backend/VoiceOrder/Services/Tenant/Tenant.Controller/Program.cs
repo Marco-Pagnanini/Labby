@@ -15,10 +15,9 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
 
-// The database is shared with Menu: Tenant keeps its table and its migration history in its own schema.
+// The AppHost passes the connection string "tenantdb".
 builder.Services.AddDbContext<TenantDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("menudb"),
-        postgres => postgres.MigrationsHistoryTable("__EFMigrationsHistory", TenantDbContext.Schema)));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("tenantdb")));
 
 builder.Services.AddScoped<IRestaurantRepository, RestaurantRepository>();
 builder.Services.AddScoped<IRestaurantService, RestaurantService>();
