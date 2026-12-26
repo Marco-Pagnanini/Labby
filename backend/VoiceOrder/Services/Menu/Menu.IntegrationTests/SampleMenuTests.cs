@@ -24,15 +24,17 @@ public class SampleMenuTests
     {
         using var scope = _api.Services.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<MenuDbContext>();
+        var options = scope.ServiceProvider.GetRequiredService<DbContextOptions<MenuDbContext>>();
 
-        await SampleMenu.AddIfEmptyAsync(db);
-        var dishes = await db.Dishes.ToListAsync();
-        var extras = await db.Extras.ToListAsync();
-        await SampleMenu.AddIfEmptyAsync(db);
+        // Here there is no call, so the filters are off: these are the dishes of every restaurant.
+        await SampleMenu.AddIfEmptyAsync(options);
+        var dishes = await db.Dishes.IgnoreQueryFilters().ToListAsync();
+        var extras = await db.Extras.IgnoreQueryFilters().ToListAsync();
+        await SampleMenu.AddIfEmptyAsync(options);
 
-        Assert.That(dishes, Is.Not.Empty);
+        Assert.That(dishes.Select(dish => dish.TenantId).Distinct(), Is.EquivalentTo(new[] { SampleMenu.DaMario, SampleMenu.DaLuigi }));
         Assert.That(dishes.Select(dish => new DishValidator().Validate(dish).IsValid), Is.All.True);
         Assert.That(extras.Select(extra => new ExtraValidator().Validate(extra).IsValid), Is.All.True);
-        Assert.That(await db.Dishes.CountAsync(), Is.EqualTo(dishes.Count));
+        Assert.That(await db.Dishes.IgnoreQueryFilters().CountAsync(), Is.EqualTo(dishes.Count));
     }
 }

@@ -1,4 +1,5 @@
 using FluentValidation;
+using Menu.Application.Abstractions;
 using Menu.Application.Abstractions.Repository;
 using Menu.Application.Abstractions.Service;
 using Menu.Application.Exceptions;
@@ -9,7 +10,8 @@ namespace Menu.Application.Services;
 public class DishService(
     IDishRepository repository,
     ICategoryRepository categories,
-    IValidator<Dish> validator
+    IValidator<Dish> validator,
+    ICurrentTenant currentTenant
     ) : IDishService
 {
     public Task<List<Dish>> GetAllAsync(CancellationToken cancellationToken = default) =>
@@ -27,6 +29,7 @@ public class DishService(
         await EnsureCategoryExistsAsync(dish.CategoryId, cancellationToken);
 
         dish.Id = Guid.NewGuid();
+        dish.TenantId = currentTenant.Id;
         await repository.AddAsync(dish, cancellationToken);
         return dish;
     }
@@ -38,6 +41,7 @@ public class DishService(
             return false;
 
         await EnsureCategoryExistsAsync(dish.CategoryId, cancellationToken);
+        dish.TenantId = currentTenant.Id;
         await repository.UpdateAsync(dish, cancellationToken);
         return true;
     }
