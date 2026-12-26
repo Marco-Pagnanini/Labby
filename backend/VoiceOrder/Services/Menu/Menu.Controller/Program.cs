@@ -64,7 +64,12 @@ if (app.Environment.IsDevelopment())
     });
 
     using var scope = app.Services.CreateScope();
-    await scope.ServiceProvider.GetRequiredService<MenuDbContext>().Database.MigrateAsync();
+    var db = scope.ServiceProvider.GetRequiredService<MenuDbContext>();
+    await db.Database.MigrateAsync();
+
+    // Set by the AppHost, so the tests still start with an empty menu.
+    if (app.Configuration.GetValue<bool>("SampleMenu"))
+        await SampleMenu.AddIfEmptyAsync(db);
 }
 
 app.UseHttpsRedirection();

@@ -1,0 +1,57 @@
+{
+  "realm": "labby",
+  "enabled": true,
+  "roles": {
+    "client": {
+      "menu-api": [
+        { "name": "menu:read" },
+        { "name": "menu:write" }
+      ]
+    }
+  },
+  "clients": [
+    {
+      "clientId": "menu-api",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
+      "clientId": "voice-agent",
+      "publicClient": false,
+      "secret": "${VOICE_AGENT_SECRET}",
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
+      "clientId": "swagger",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["https://localhost:7189/swagger/oauth2-redirect.html"],
+      "webOrigins": ["https://localhost:7189"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    }
+  ],
+  "users": [
+    {
+      "username": "owner",
+      "enabled": true,
+      "firstName": "Restaurant",
+      "lastName": "Owner",
+      "email": "owner@labby.test",
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "${OWNER_PASSWORD}", "temporary": false }
+      ],
+      "clientRoles": { "menu-api": ["menu:read", "menu:write"] }
+    },
+    {
+      "username": "service-account-voice-agent",
+      "enabled": true,
+      "serviceAccountClientId": "voice-agent",
+      "clientRoles": { "menu-api": ["menu:read"] }
+    }
+  ]
+}

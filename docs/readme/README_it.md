@@ -100,10 +100,17 @@ dotnet run --project backend/VoiceOrder/VoiceOrder.AppHost --launch-profile http
 Aspire avvia insieme PostgreSQL, Keycloak e il servizio Menu. I dati restano salvati
 tra un avvio e l'altro.
 
+Il primo avvio crea anche il realm di Keycloak, da
+[`labby-realm.json`](../../backend/VoiceOrder/VoiceOrder.AppHost/Realms/labby-realm.json),
+e il menu di esempio di una pizzeria. Per entrare usa l'utente `owner`: la password viene
+generata sul tuo computer e la trovi nella dashboard di Aspire, in **Parameters** →
+`owner-password`.
+
 | Cosa aprire | Indirizzo |
 |---|---|
 | Dashboard di Aspire, con log e tracce | https://localhost:17000 |
 | Swagger, per provare l'API | https://localhost:7189/swagger |
+| Keycloak, per utenti e permessi | https://localhost:8080 |
 | PostgreSQL | `localhost:5433`, database `menudb`, utente `postgres` |
 
 ## L'API di Menu
