@@ -6,12 +6,22 @@
       "menu-api": [
         { "name": "menu:read" },
         { "name": "menu:write" }
+      ],
+      "tenant-api": [
+        { "name": "tenant:read" },
+        { "name": "tenant:write" }
       ]
     }
   },
   "clients": [
     {
       "clientId": "menu-api",
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    },
+    {
+      "clientId": "tenant-api",
       "publicClient": true,
       "standardFlowEnabled": false,
       "directAccessGrantsEnabled": false
@@ -29,8 +39,11 @@
       "publicClient": true,
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": false,
-      "redirectUris": ["https://localhost:7189/swagger/oauth2-redirect.html"],
-      "webOrigins": ["https://localhost:7189"],
+      "redirectUris": [
+        "https://localhost:7189/swagger/oauth2-redirect.html",
+        "https://localhost:7245/swagger/oauth2-redirect.html"
+      ],
+      "webOrigins": ["https://localhost:7189", "https://localhost:7245"],
       "attributes": { "pkce.code.challenge.method": "S256" }
     }
   ],
@@ -48,10 +61,22 @@
       "clientRoles": { "menu-api": ["menu:read", "menu:write"] }
     },
     {
+      "username": "staff",
+      "enabled": true,
+      "firstName": "Labby",
+      "lastName": "Staff",
+      "email": "staff@labby.test",
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "${STAFF_PASSWORD}", "temporary": false }
+      ],
+      "clientRoles": { "tenant-api": ["tenant:read", "tenant:write"] }
+    },
+    {
       "username": "service-account-voice-agent",
       "enabled": true,
       "serviceAccountClientId": "voice-agent",
-      "clientRoles": { "menu-api": ["menu:read"] }
+      "clientRoles": { "menu-api": ["menu:read"], "tenant-api": ["tenant:read"] }
     }
   ]
 }

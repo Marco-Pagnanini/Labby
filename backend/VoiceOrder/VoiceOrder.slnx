@@ -8,6 +8,10 @@
     <Project Path="Services/Menu/Menu.Model/Menu.Model.csproj" />
     <Project Path="Services/Menu/Menu.Tests/Menu.Tests.csproj" />
   </Folder>
+  <Folder Name="/Services/Tenant/">
+    <Project Path="Services/Tenant/Tenant.Api/Tenant.Api.csproj" />
+    <Project Path="Services/Tenant/Tenant.IntegrationTests/Tenant.IntegrationTests.csproj" />
+  </Folder>
   <Project Path="VoiceOrder.AppHost/VoiceOrder.AppHost.csproj" />
   <Project Path="VoiceOrder.ServiceDefaults/VoiceOrder.ServiceDefaults.csproj" />
 </Solution>

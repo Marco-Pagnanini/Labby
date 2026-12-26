@@ -49,8 +49,8 @@ flowchart TD
 
     classDef built fill:#1a7f37,stroke:#116329,color:#ffffff
     classDef planned fill:#eaeef2,stroke:#8c959f,color:#1f2328,stroke-dasharray:4 3
-    class M built
-    class V,G,D,T,O,R,N planned
+    class M,T built
+    class V,G,D,O,R,N planned
 ```
 
 <sub>In verde ciò che esiste, in grigio tratteggiato ciò che è previsto.</sub>
@@ -59,7 +59,7 @@ flowchart TD
 |---|---|---|
 | **Menu** | categorie, piatti, extra, prezzi, allergeni | Fatto |
 | **Order** | controlla i piatti, calcola il totale, salva l'ordine | Previsto |
-| **Tenant** | trova il ristorante dal numero chiamato | Previsto |
+| **Tenant** | trova il ristorante dal numero chiamato | Fatto |
 | **Notification** | manda l'SMS di conferma | Previsto |
 | **API gateway** | ingresso unico per agente vocale e dashboard | Previsto |
 | **Agente vocale** | risponde alla chiamata e parla con il cliente | Previsto |
@@ -97,19 +97,21 @@ da te.
 dotnet run --project backend/VoiceOrder/VoiceOrder.AppHost --launch-profile https
 ```
 
-Aspire avvia insieme PostgreSQL, Keycloak e il servizio Menu. I dati restano salvati
+Aspire avvia insieme PostgreSQL, Keycloak, Menu e Tenant. I dati restano salvati
 tra un avvio e l'altro.
 
 Il primo avvio crea anche il realm di Keycloak, da
 [`labby-realm.json`](../../backend/VoiceOrder/VoiceOrder.AppHost/Realms/labby-realm.json),
-e il menu di esempio di una pizzeria. Per entrare usa l'utente `owner`: la password viene
-generata sul tuo computer e la trovi nella dashboard di Aspire, in **Parameters** →
-`owner-password`.
+il menu di esempio di una pizzeria e due ristoranti di esempio. Per entrare usa `owner`
+per il menu e `staff` per i ristoranti. Le password vengono generate sul tuo computer: le
+trovi nella dashboard di Aspire, in **Parameters** → `owner-password` e
+`staff-password`.
 
 | Cosa aprire | Indirizzo |
 |---|---|
 | Dashboard di Aspire, con log e tracce | https://localhost:17000 |
-| Swagger, per provare l'API | https://localhost:7189/swagger |
+| Swagger di Menu, per provare l'API | https://localhost:7189/swagger |
+| Swagger di Tenant | https://localhost:7245/swagger |
 | Keycloak, per utenti e permessi | https://localhost:8080 |
 | PostgreSQL | `localhost:5433`, database `menudb`, utente `postgres` |
 
@@ -149,11 +151,26 @@ che contiene ancora piatti o extra dà `409`.
 > senza il ruolo giusto è `403`. In Swagger premi **Authorize**
 > per entrare con il tuo utente.
 
+## L'API di Tenant
+
+Tenant tiene l'elenco dei ristoranti. Serve agli altri servizi e a chi gestisce Labby,
+non ai ristoranti.
+
+| Indirizzo | Cosa fa | Ruolo |
+|---|---|---|
+| `POST /restaurants` | crea un ristorante e il suo id | `tenant:read` e `tenant:write` |
+| `GET /restaurants/{id}` | un ristorante | `tenant:read` |
+| `GET /restaurants?phone=...` | il ristorante con questo numero di telefono | `tenant:read` |
+
+I numeri di telefono hanno sempre il prefisso internazionale e nessuno spazio, come
+`+390710000000`. Nell'indirizzo il `+` si scrive `%2B`. Un numero già usato da un altro
+ristorante dà `409`. Il token deve essere per `tenant-api`.
+
 ## Dentro un microservizio
 
 I servizi con molte regole, come Menu e Order, seguono la stessa Clean Architecture,
-con un progetto per ogni layer. Tenant non avrà quasi regole, quindi sarà un solo
-piccolo progetto.
+con un progetto per ogni layer. Tenant non ha quasi regole, quindi è un solo
+piccolo progetto, `Tenant.Api`.
 
 | Progetto | Contiene | Dipende da |
 |---|---|---|
@@ -169,13 +186,16 @@ backend/VoiceOrder/
 ├── VoiceOrder.AppHost/            avvia tutto il sistema con Aspire
 ├── VoiceOrder.ServiceDefaults/    log, tracce e health check per ogni servizio
 └── Services/
-    └── Menu/
-        ├── Menu.Model/
-        ├── Menu.Application/
-        ├── Menu.Infrastructure/
-        ├── Menu.Controller/
-        ├── Menu.Tests/
-        └── Menu.IntegrationTests/
+    ├── Menu/
+    │   ├── Menu.Model/
+    │   ├── Menu.Application/
+    │   ├── Menu.Infrastructure/
+    │   ├── Menu.Controller/
+    │   ├── Menu.Tests/
+    │   └── Menu.IntegrationTests/
+    └── Tenant/
+        ├── Tenant.Api/
+        └── Tenant.IntegrationTests/
 ```
 
 `VoiceOrder` è il nome tecnico della solution. I disegni dell'architettura sono
@@ -190,6 +210,7 @@ dotnet test backend/VoiceOrder/Services/Menu/Menu.Tests
 
 # Integration test: l'API vera con un PostgreSQL temporaneo, serve Docker
 dotnet test backend/VoiceOrder/Services/Menu/Menu.IntegrationTests
+dotnet test backend/VoiceOrder/Services/Tenant/Tenant.IntegrationTests
 ```
 
 ## Roadmap
@@ -197,7 +218,8 @@ dotnet test backend/VoiceOrder/Services/Menu/Menu.IntegrationTests
 - [x] Servizio Menu con database, validazione e Swagger
 - [x] Unit test e primo integration test
 - [ ] Servizio Order
-- [ ] Servizio Tenant e API gateway, con login
+- [x] Servizio Tenant, con login
+- [ ] API gateway
 - [ ] SMS di conferma con RabbitMQ e Twilio
 - [ ] Agente vocale
 - [ ] Dashboard per il ristorante
