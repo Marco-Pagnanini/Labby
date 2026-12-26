@@ -9,8 +9,11 @@
     <Project Path="Services/Menu/Menu.Tests/Menu.Tests.csproj" />
   </Folder>
   <Folder Name="/Services/Tenant/">
-    <Project Path="Services/Tenant/Tenant.Api/Tenant.Api.csproj" />
+    <Project Path="Services/Tenant/Tenant.Application/Tenant.Application.csproj" />
+    <Project Path="Services/Tenant/Tenant.Controller/Tenant.Controller.csproj" />
+    <Project Path="Services/Tenant/Tenant.Infrastructure/Tenant.Infrastructure.csproj" />
     <Project Path="Services/Tenant/Tenant.IntegrationTests/Tenant.IntegrationTests.csproj" />
+    <Project Path="Services/Tenant/Tenant.Model/Tenant.Model.csproj" />
   </Folder>
   <Project Path="VoiceOrder.AppHost/VoiceOrder.AppHost.csproj" />
   <Project Path="VoiceOrder.ServiceDefaults/VoiceOrder.ServiceDefaults.csproj" />

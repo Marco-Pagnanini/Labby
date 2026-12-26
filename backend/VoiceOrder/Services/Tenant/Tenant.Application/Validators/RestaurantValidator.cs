@@ -1,7 +1,7 @@
 using FluentValidation;
-using Tenant.Api.Models;
+using Tenant.Model;
 
-namespace Tenant.Api.Validators;
+namespace Tenant.Application.Validators;
 
 public class RestaurantValidator : AbstractValidator<Restaurant>
 {

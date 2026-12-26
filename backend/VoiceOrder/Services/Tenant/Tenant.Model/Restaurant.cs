@@ -1,4 +1,4 @@
-namespace Tenant.Api.Models;
+namespace Tenant.Model;
 
 public class Restaurant
 {

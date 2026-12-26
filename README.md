@@ -168,9 +168,7 @@ address, write the `+` as `%2B`. A number that another restaurant already uses r
 
 ## Inside a microservice
 
-Services with many rules, like Menu and Order, follow the same Clean Architecture,
-with one project for each layer. Tenant has almost no rules, so it is one
-small project, `Tenant.Api`.
+Every service follows the same Clean Architecture, with one project for each layer.
 
 | Project | Contains | Depends on |
 |---|---|---|
@@ -194,7 +192,10 @@ backend/VoiceOrder/
     │   ├── Menu.Tests/
     │   └── Menu.IntegrationTests/
     └── Tenant/
-        ├── Tenant.Api/
+        ├── Tenant.Model/
+        ├── Tenant.Application/
+        ├── Tenant.Infrastructure/
+        ├── Tenant.Controller/
         └── Tenant.IntegrationTests/
 ```
 

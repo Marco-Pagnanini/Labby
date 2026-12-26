@@ -3,9 +3,9 @@ using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
-using Tenant.Api.Data;
-using Tenant.Api.Models;
-using Tenant.Api.Validators;
+using Tenant.Application.Validators;
+using Tenant.Infrastructure.Data;
+using Tenant.Model;
 
 namespace Tenant.IntegrationTests;
 

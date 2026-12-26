@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi;
 
-namespace Tenant.Api;
+namespace Tenant.Controller;
 
 /// <summary>
 /// Makes the "Authorize" button in Swagger open the Keycloak login page.

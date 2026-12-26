@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using Tenant.Api.Models;
+using Tenant.Model;
 
-namespace Tenant.Api.Data;
+namespace Tenant.Infrastructure.Data;
 
 public class TenantDbContext(DbContextOptions<TenantDbContext> options) : DbContext(options)
 {

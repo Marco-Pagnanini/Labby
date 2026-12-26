@@ -10,7 +10,7 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16"/>
-        <!-- Same EF Core version as Tenant.Api, otherwise the build warns about a conflict. -->
+        <!-- Same EF Core version as Tenant.Controller, otherwise the build warns about a conflict. -->
         <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16"/>
         <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.0"/>
         <PackageReference Include="NUnit" Version="4.3.2"/>
@@ -24,7 +24,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Tenant.Api\Tenant.Api.csproj" />
+      <ProjectReference Include="..\Tenant.Controller\Tenant.Controller.csproj" />
     </ItemGroup>
 
 </Project>

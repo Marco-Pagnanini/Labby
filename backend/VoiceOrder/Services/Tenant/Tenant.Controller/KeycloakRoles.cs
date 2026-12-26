@@ -2,7 +2,7 @@ using System.Security.Claims;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication;
 
-namespace Tenant.Api;
+namespace Tenant.Controller;
 
 /// <summary>
 /// Copies the "tenant-api" roles from the Keycloak token to where [Authorize(Roles = ...)] looks for them.

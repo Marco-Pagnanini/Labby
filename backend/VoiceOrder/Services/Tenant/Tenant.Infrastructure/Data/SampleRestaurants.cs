@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using Tenant.Api.Models;
+using Tenant.Model;
 
-namespace Tenant.Api.Data;
+namespace Tenant.Infrastructure.Data;
 
 /// <summary>
 /// Two restaurants, to have something to work with on a new computer.

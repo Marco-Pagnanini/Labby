@@ -2,10 +2,14 @@ using FluentValidation;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
-using Tenant.Api;
-using Tenant.Api.Data;
-using Tenant.Api.Models;
-using Tenant.Api.Validators;
+using Tenant.Application.Abstractions.Repository;
+using Tenant.Application.Abstractions.Service;
+using Tenant.Application.Services;
+using Tenant.Application.Validators;
+using Tenant.Controller;
+using Tenant.Infrastructure.Data;
+using Tenant.Infrastructure.Repositories;
+using Tenant.Model;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +20,8 @@ builder.Services.AddDbContext<TenantDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("menudb"),
         postgres => postgres.MigrationsHistoryTable("__EFMigrationsHistory", TenantDbContext.Schema)));
 
+builder.Services.AddScoped<IRestaurantRepository, RestaurantRepository>();
+builder.Services.AddScoped<IRestaurantService, RestaurantService>();
 builder.Services.AddScoped<IValidator<Restaurant>, RestaurantValidator>();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -28,6 +34,8 @@ builder.Services.AddAuthorization();
 builder.Services.AddTransient<IClaimsTransformation, KeycloakRoles>();
 
 builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<ValidationExceptionHandler>();
+
 builder.Services.AddControllers();
 builder.Services.AddOpenApi(options => options.AddDocumentTransformer<KeycloakLoginInSwagger>());
 

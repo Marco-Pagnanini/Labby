@@ -168,9 +168,7 @@ ristorante dà `409`. Il token deve essere per `tenant-api`.
 
 ## Dentro un microservizio
 
-I servizi con molte regole, come Menu e Order, seguono la stessa Clean Architecture,
-con un progetto per ogni layer. Tenant non ha quasi regole, quindi è un solo
-piccolo progetto, `Tenant.Api`.
+Ogni servizio segue la stessa Clean Architecture, con un progetto per ogni layer.
 
 | Progetto | Contiene | Dipende da |
 |---|---|---|
@@ -194,7 +192,10 @@ backend/VoiceOrder/
     │   ├── Menu.Tests/
     │   └── Menu.IntegrationTests/
     └── Tenant/
-        ├── Tenant.Api/
+        ├── Tenant.Model/
+        ├── Tenant.Application/
+        ├── Tenant.Infrastructure/
+        ├── Tenant.Controller/
         └── Tenant.IntegrationTests/
 ```
 

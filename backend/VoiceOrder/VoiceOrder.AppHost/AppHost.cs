@@ -28,7 +28,7 @@ builder.AddDotnetProject("menu", "../Services/Menu/Menu.Controller/Menu.Controll
     .WaitFor(keycloak)
     .WithEnvironment("SampleMenu", "true");
 
-builder.AddDotnetProject("tenant", "../Services/Tenant/Tenant.Api/Tenant.Api.csproj")
+builder.AddDotnetProject("tenant", "../Services/Tenant/Tenant.Controller/Tenant.Controller.csproj")
     .WithReference(menuDb)
     .WaitFor(menuDb)
     .WithReference(keycloak)
